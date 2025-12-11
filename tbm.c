@@ -28,11 +28,10 @@
  * 			cf. the references given below.
  *
  * SYSTEM
- *			Standard (ANSI/ISO) C:
- * 			1992 -	Tested on PC/MS DOS V.3.3 and UNIX Sys V.3, cf. makefile
- * 			ISO/IEC C11 (9899:2011):
- * 			2025 -	Tested on Windows 10 (Terminal) and on Windows WSL UBUNTU.
- * 					Using JetBrains CLion IDE
+ *			Standard C: ANSI/ISO C (1992), ported to ISO/IEC C11 (2011).
+ * 			1992 -	Tested on PC/MS DOS V.3.3 and UNIX Sys V.3. (ANSI/ISO C)
+ * 			2025 -	Tested on Win.10 (Terminal) and on Win.10 WSL UBUNTU.
+ * 					Using JetBrains CLion IDE (ISO/IEC C11)
  *
  * SEE ALSO
  *			Modules : TBM.H, MAKEFILE
@@ -63,7 +62,7 @@
  * 			Revision 1.7 92/03/13 13:34:44 Allan_Dystrup
  * 			linted DOS/UX
  *          ------------------------------------------
- *	        Revision 1.8 2025/12/09 11		:00:00 Allan_Dystrup
+ *	        Revision 1.8 2025/12/09 11:00:00 Allan_Dystrup
  *          Port to UBUNTU  on Win.10 / WSL, Using CLion for Linux
  *			Port to Win. 10 native/terminal, Using CLion for Windows
  *
@@ -163,16 +162,15 @@ PRIVATE char SIGNON[] =
 	"\TBM Search Functions (Testdriver), Version 1.8\n"
 	"MOD[tbm.c] VER[1.8] DAT[2025/12/08] DEV[ad]\n"
 	"Copyright (c) Allan Dystrup 1992, 2025\n\n";
-	
-	
+
 /* Define "usage message" for module tbm.c */
 PRIVATE char USAGE[] =
 	"\n\aUSAGE: \ttbm <pattern> <file>\n"
 	"where       <pattern>  is string to find\n"
 	"            <file>     is file to search\n"
 	"example: tbm  fee  foo.bar\n\n";
-	
-	
+
+
 #define MAXLIN 512 /* Max. #chars in one line of text */
 #define MAXPAT 256 /* Max. #chars in search pattern */
 
@@ -281,7 +279,7 @@ int main(argc, argv)
 
 		/* Run TBM search on text in buffer; - echo text if match */
 		if ( iMatch = iRunTBM(cBuf, strlen((char*)cBuf)) ) {
-			printf("[%d:%d]\t%s", dwCount, iMatch, cBuf);
+			printf("[%ld:%d]\t%s", dwCount, iMatch, cBuf);
 			dwMatchTotal += iMatch;
 		}
 	}
