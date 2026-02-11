@@ -1,3 +1,5 @@
+```
+ 
  Bibliographic search
  -
 An elementary problem in information retrieval is searching for a specific substring or "pattern" 
@@ -21,3 +23,5 @@ BM, however, has one drawback : it can not easily be extended to search for *mul
 For this type of application it is better to use the technique applied by KMP: building a transition graph 
 (also called a "Finite State Automaton") to perform the search. This is precisely the scope of the Aho-Corasic 
 algorithm for multiple string search (see my project: ac-text-search here at GitHub).
+
+```
